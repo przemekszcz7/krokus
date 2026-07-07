@@ -1,0 +1,6 @@
+{
+  "name": "Kwiaciarnia Krokus",
+  "description": "Strona internetowa kwiaciarni Krokus w Pułtusku prowadzona przez panią Iwonę.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kwiaciarnia Krokus - Pułtusk | Iwona</title>
+  <link rel="icon" type="image/jpg" href="https://i.ibb.co/cKC65fHx/242660623-100842252365874-4330807148227449185-n.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #ffffff;
+      --warm-white: #fefcfb;
+      --blush: #fce8ed;
+      --rose: #d4687a;
+      --rose-dark: #b04f60;
+      --rose-light: #e8a0ac;
+      --rose-ghost: rgba(212,104,122,0.08);
+      --petal: #f7d5db;
+      --green-leaf: #7a9b78;
+      --charcoal: #2e2e2e;
+      --mid: #5a5a5a;
+      --muted: #9a9a9a;
+      --border: rgba(212,104,122,0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      color: var(--charcoal);
+      background-color: var(--warm-white);
+      padding-top: 70px;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Scroll animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* NAVBAR */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background-color: rgba(254, 252, 251, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 104, 122, 0.25);
+      transition: box-shadow 0.3s ease;
+    }
+    header.scrolled {
+      box-shadow: 0 2px 20px rgba(212, 104, 122, 0.1);
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 15px 20px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--charcoal);
+    }
+    .logo-svg {
+      color: var(--rose);
+    }
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+    .nav-link {
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      transform: scaleX(0);
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: var(--rose);
+      transform-origin: bottom left;
+      transition: transform 0.3s ease;
+    }
+    .nav-link:hover {
+      color: var(--rose);
+    }
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .hamburger-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 22px;
+      height: 16px;
+      padding: 0;
+      z-index: 101;
+    }
+    .hamburger-btn span {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--rose);
+      transition: all 0.3s ease;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger-btn { display: flex; }
+    }
+
+    .hamburger-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger-btn.active span:nth-child(2) { opacity: 0; }
+    .hamburger-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background-color: var(--warm-white);
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      transform: translateY(-100%);
+      transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+      opacity: 0;
+    }
+    .mobile-menu.active {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .menu-crocus {
+      color: var(--rose);
+    }
+    .mobile-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+    }
+    .mobile-menu-link {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--charcoal);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .mobile-menu-link:hover {
+      color: var(--rose);
+    }
+
+    /* BACKGROUND TEXTURES & Confetti */
+    .bg-blush-grain {
+      background-color: var(--blush);
+      background-image: radial-gradient(rgba(212, 104, 122, 0.04) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+    .bg-warm-dots {
+      background-color: var(--warm-white);
+      background-image: radial-gradient(rgba(212, 104, 122, 0.04) 1px, transparent 0);
+      background-size: 32px 32px;
+    }
+
+    .petal-confetti {
+      position: absolute;
+      width: 12px;
+      height: 18px;
+      background-color: rgba(212, 104, 122, 0.08);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .white-petal {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Decorative crocus sway */
+    @keyframes crocusSway {
+      0%, 100% { transform: rotate(-3deg) translateY(0); }
+      50% { transform: rotate(3deg) translateY(-5px); }
+    }
+    .crocus-deco {
+      animation: crocusSway 6s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    /* Botanical border path pattern */
+    .botanical-border {
+      height: 8px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M8,0 C10,4 12,6 16,8 L0,8 C4,6 6,4 8,0 Z' fill='%23e8a0ac' opacity='0.3'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      width: 100%;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      background-color: var(--warm-white);
+      padding: 80px 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 85vh;
+    }
+    .hero-blob-1 {
+      position: absolute;
+      width: 700px;
+      height: 500px;
+      top: 10%;
+      right: -100px;
+      background: radial-gradient(circle, rgba(252,232,237,0.9) 0%, rgba(252,232,237,0) 70%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-blob-2 {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      top: -50px;
+      left: -100px;
+      background: radial-gradient(circle, rgba(232,160,172,0.15) 0%, rgba(232,160,172,0) 70%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-crocus {
+      position: absolute;
+      right: -40px;
+      bottom: 5%;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+    @media (max-width: 1024px) {
+      .hero-crocus { opacity: 0.3; right: -80px; width: 140px; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero-badge-crocus {
+      color: var(--rose);
+      margin-bottom: 20px;
+    }
+
+    .hero-h1-l1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--rose);
+      font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .hero-h1-l2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--charcoal);
+      font-size: clamp(3.2rem, 9vw, 6.8rem);
+      line-height: 0.9;
+      margin-bottom: 15px;
+    }
+    .hero-h1-l3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--rose);
+      font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+      letter-spacing: 0.25em;
+      margin-bottom: 25px;
+    }
+
+    .hero-rule {
+      width: 80px;
+      height: 1px;
+      background-color: var(--rose-light);
+      margin: 0 auto 25px auto;
+    }
+
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--mid);
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 35px;
+    }
+
+    /* BUTTONS */
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-bottom: 50px;
+    }
+    @media (max-width: 480px) {
+      .btn-group { flex-direction: column; align-items: stretch; padding: 0 10px; }
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-sizing: border-box;
+      cursor: pointer;
+      border-radius: 0;
+      text-align: center;
+    }
+    .btn-rose {
+      background-color: var(--rose);
+      color: var(--white);
+      border: 1px solid var(--rose);
+    }
+    .btn-rose:hover {
+      background-color: var(--rose-dark);
+      border-color: var(--rose-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(212,104,122,0.25);
+    }
+    .btn-outline {
+      background-color: transparent;
+      color: var(--rose);
+      border: 1px solid var(--rose);
+    }
+    .btn-outline:hover {
+      background-color: var(--rose);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(212,104,122,0.15);
+    }
+    .btn-small {
+      padding: 10px 22px;
+      font-size: 0.75rem;
+    }
+
+    /* RIBBON */
+    .ribbon {
+      background-color: var(--blush);
+      width: 100%;
+      padding: 16px 20px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+    .ribbon-text {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      color: var(--rose);
+      font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* GENERAL SECTIONS */
+    section {
+      padding: 90px 0;
+      position: relative;
+    }
+
+    .section-label-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      color: var(--rose);
+    }
+    .section-label {
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-style: italic;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: var(--charcoal);
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+    .section-subtitle {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 50px;
+    }
+
+    /* O NAS SECTION (About) */
+    .about-cols {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .about-cols { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    .about-left {
+      text-align: left;
+    }
+    .about-rule {
+      width: 60px;
+      height: 1px;
+      background-color: var(--rose-light);
+      margin-bottom: 25px;
+    }
+    .about-body {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 1rem;
+      color: var(--mid);
+      line-height: 2.1;
+      margin-bottom: 30px;
+    }
+
+    .quote-box {
+      background-color: var(--white);
+      border-left: 3px solid var(--rose);
+      border-top: 1px solid rgba(212,104,122,0.1);
+      border-right: 1px solid rgba(212,104,122,0.1);
+      border-bottom: 1px solid rgba(212,104,122,0.1);
+      padding: 18px 24px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--rose);
+      font-size: 1.05rem;
+      margin-bottom: 35px;
+      box-shadow: 0 4px 15px rgba(212,104,122,0.03);
+    }
+
+    .feature-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .feature-row {
+      border-left: 2px solid var(--rose);
+      padding-left: 18px;
+    }
+    .feature-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--charcoal);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .feature-desc {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--mid);
+      line-height: 1.5;
+    }
+
+    /* Overlapping Stack */
+    .editorial-stack {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      height: 480px;
+    }
+    .main-photo-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 75%;
+      height: auto;
+      border: 2px solid var(--rose);
+      box-shadow: 0 10px 30px rgba(212,104,122,0.15);
+      z-index: 2;
+    }
+    .main-photo {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      display: block;
+    }
+    .second-photo-wrapper {
+      position: absolute;
+      bottom: 40px;
+      right: 0;
+      width: 55%;
+      height: auto;
+      border: 4px solid var(--white);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      z-index: 3;
+    }
+    .second-photo {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+    .collage-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+    @media (max-width: 540px) {
+      .editorial-stack { height: 380px; }
+      .main-photo { height: 280px; }
+      .second-photo { height: 180px; }
+    }
+
+    /* OFERTA SECTION (Services) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
+
+    .service-card {
+      background-color: var(--white);
+      border-radius: 8px;
+      border-top: 2px solid var(--rose-light);
+      padding: 35px 28px;
+      box-shadow: 0 4px 20px rgba(212, 104, 122, 0.08);
+      transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .service-card:hover {
+      border-top-color: var(--rose);
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 10px 35px rgba(212, 104, 122, 0.18);
+    }
+    .service-icon-container {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--blush);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .service-emoji {
+      font-size: 1.5rem;
+    }
+    .service-card-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--charcoal);
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+    .service-card-desc {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--mid);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* SECTION DIVIDER ORNAMENT */
+    .divider-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin: 50px 0;
+    }
+    .divider-line {
+      height: 1px;
+      width: 80px;
+      background-color: var(--rose-light);
+    }
+    .divider-crocus {
+      color: var(--rose);
+    }
+
+    /* GALERIA SECTION (Photo Gallery) */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 240px;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+    .photo-cell {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .photo-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .photo-cell:hover img {
+      transform: scale(1.04);
+    }
+    .photo-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(212, 104, 122, 0);
+      transition: background-color 0.4s ease, box-shadow 0.4s ease;
+      z-index: 1;
+    }
+    .photo-cell:hover .photo-overlay {
+      background-color: rgba(212, 104, 122, 0.2);
+      box-shadow: inset 0 0 0 2px var(--rose);
+    }
+    .photo-cell:hover {
+      box-shadow: 0 8px 30px rgba(212, 104, 122, 0.3);
+    }
+
+    .span-2r { grid-row: span 2; }
+    .span-2c { grid-column: span 2; }
+    .span-all { grid-column: 1 / -1; height: 240px; }
+
+    @media (max-width: 1024px) {
+      .photo-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+      .span-2r { grid-row: span 1; }
+      .span-2c { grid-column: span 1; }
+      .span-all { grid-column: span 1; }
+    }
+    @media (max-width: 640px) {
+      .photo-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
+      .span-2r, .span-2c, .span-all { grid-row: span 1; grid-column: span 1; }
+    }
+
+    .btn-container-center {
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    /* GODZINY OTWARCIA (Hours) */
+    .hours-cols {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 50px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hours-cols { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    .hours-left {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .hours-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 0.95rem 0;
+      border-bottom: 1px solid rgba(212,104,122,0.12);
+    }
+    .hours-row .day {
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      color: var(--charcoal);
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+    .hours-row .connector {
+      flex-grow: 1;
+      border-bottom: 1px dotted rgba(212, 104, 122, 0.35);
+      margin: 0 12px;
+      position: relative;
+      top: -4px;
+    }
+    .hours-row .hours {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--rose);
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+    .hours-row.weekend-row .day {
+      color: var(--rose-dark);
+      font-weight: 700;
+    }
+    .hours-row.weekend-row .hours {
+      color: var(--rose-dark);
+      font-weight: 700;
+    }
+
+    .badge-open {
+      display: inline-block;
+      background-color: var(--green-leaf);
+      color: var(--white);
+      font-family: 'Lato', sans-serif;
+      font-weight: 600;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .hours-note {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 15px;
+      text-align: left;
+    }
+
+    .hours-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+    .hours-glow-wrapper {
+      background: radial-gradient(circle, rgba(212, 104, 122, 0.12) 0%, transparent 70%);
+      padding: 40px;
+      width: 100%;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .large-crocus {
+      color: var(--rose);
+      margin-bottom: 15px;
+    }
+    .small-divider {
+      width: 60px;
+      height: 1px;
+      background-color: var(--rose-light);
+      margin-bottom: 15px;
+    }
+    .hours-badge-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.8rem;
+      color: var(--rose);
+      margin-bottom: 2px;
+    }
+    .hours-badge-sub {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    /* OPINIE SECTION (Reviews) */
+    .reviews-section {
+      background-color: var(--rose-dark);
+      color: var(--white);
+      overflow: hidden;
+    }
+    .reviews-glow {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(252,232,237,0.12) 0%, transparent 75%);
+      pointer-events: none;
+    }
+    .reviews-section .section-title {
+      color: var(--white);
+    }
+    .reviews-section .section-label-container {
+      color: var(--petal);
+    }
+    .reviews-section .section-label {
+      color: var(--petal);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-bottom: 45px;
+    }
+    @media (max-width: 1024px) {
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+
+    .review-card {
+      background-color: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 35px 30px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .review-card:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+      transform: translateY(-4px);
+    }
+    .quote-mark {
+      position: absolute;
+      top: -15px;
+      left: 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      color: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+      line-height: 1;
+    }
+    .stars {
+      color: #fff5f7;
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+    }
+    .review-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--white);
+      font-size: 1.05rem;
+      line-height: 2;
+      margin-top: 0;
+      margin-bottom: 25px;
+      position: relative;
+      z-index: 2;
+    }
+    .review-source {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .btn-outline-white {
+      display: inline-block;
+      background-color: transparent;
+      color: var(--white);
+      border: 1px solid var(--white);
+      padding: 14px 32px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    .btn-outline-white:hover {
+      background-color: var(--white);
+      color: var(--rose-dark);
+    }
+
+    /* KONTAKT SECTION (Contact) */
+    .contact-cols {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 50px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .contact-cols { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .contact-block {
+      border-left: 2px solid var(--rose);
+      padding-left: 1.2rem;
+      margin-bottom: 25px;
+    }
+    .contact-label {
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 8px;
+    }
+    .phone-link {
+      color: var(--charcoal);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .phone-link:hover {
+      color: var(--rose);
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    .btn-facebook {
+      display: block;
+      background-color: var(--blush);
+      color: var(--rose);
+      border: 1px solid var(--rose-light);
+      padding: 14px 32px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    .btn-facebook:hover {
+      background-color: var(--rose-light);
+      color: var(--white);
+      border-color: var(--rose-light);
+    }
+
+    .map-wrapper {
+      border: 1px solid var(--rose-light);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(212, 104, 122, 0.08);
+      width: 100%;
+    }
+    .map-wrapper iframe {
+      filter: saturate(0.6) hue-rotate(310deg) brightness(1.05);
+      display: block;
+      width: 100%;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: var(--rose-dark);
+      padding: 60px 0;
+      text-align: center;
+      border-top: 1px solid rgba(252,232,237,0.4);
+      color: var(--white);
+    }
+    .footer-crocus {
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .footer-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 2rem;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .footer-subtitle {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 25px;
+    }
+    .footer-rule {
+      width: 80px;
+      height: 0.5px;
+      background-color: rgba(255,255,255,0.2);
+      margin: 20px auto;
+    }
+    .footer-address {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.8;
+    }
+    .footer-phones {
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 5px;
+    }
+    .footer-facebook {
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      font-size: 0.85rem;
+      color: var(--petal);
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 15px;
+      transition: color 0.3s ease;
+    }
+    .footer-facebook:hover {
+      color: var(--white);
+    }
+    .footer-copy {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.25);
+      margin-top: 25px;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      padding-top: 40px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(46, 46, 46, 0.96);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .lightbox.active {
+      display: flex;
+    }
+    .lightbox-content {
+      margin: auto;
+      display: block;
+      max-width: 90%;
+      max-height: 75vh;
+      border-radius: 4px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+      animation: zoomIn 0.3s ease;
+    }
+    @keyframes zoomIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      color: #f1f1f1;
+      font-size: 38px;
+      font-weight: bold;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+    .lightbox-close:hover {
+      color: var(--rose);
+    }
+    .lightbox-caption {
+      margin: 15px auto;
+      text-align: center;
+      color: var(--warm-white);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+
+    /* prefers-reduced-motion override */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0s !important;
+        scroll-behavior: auto !important;
+      }
+      .crocus-deco {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="https://i.ibb.co/cKC65fHx/242660623-100842252365874-4330807148227449185-n.jpg" alt="Krokus Logo" class="logo-img">
+        <span class="logo-text">Krokus</span>
+        <svg class="logo-svg" width="12" height="15" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M12 30 C12 22 10 18 12 12"/>
+          <path d="M12 22 C8 20 6 16 8 13 C10 15 11 19 12 22Z" fill="currentColor" opacity="0.4"/>
+          <path d="M12 12 C10 8 10 3 12 1 C14 3 14 8 12 12Z" fill="currentColor" opacity="0.85"/>
+          <path d="M12 12 C8 9 6 5 8 2 C11 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+          <path d="M12 12 C16 9 18 5 16 2 C13 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+        </svg>
+      </div>
+      <nav class="nav-links">
+        <a href="#o-nas" class="nav-link">O nas</a>
+        <a href="#oferta" class="nav-link">Oferta</a>
+        <a href="#galeria" class="nav-link">Galeria</a>
+        <a href="#godziny" class="nav-link">Godziny</a>
+        <a href="#kontakt" class="nav-link">Kontakt</a>
+      </nav>
+      <button id="hamburger" class="hamburger-btn" aria-label="Menu mobilne">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div id="mobileMenu" class="mobile-menu">
+    <svg class="menu-crocus" width="40" height="50" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="0.8">
+      <path d="M12 30 C12 22 10 18 12 12"/>
+      <path d="M12 22 C8 20 6 16 8 13 C10 15 11 19 12 22Z" fill="currentColor" opacity="0.4"/>
+      <path d="M12 12 C10 8 10 3 12 1 C14 3 14 8 12 12Z" fill="currentColor" opacity="0.85"/>
+      <path d="M12 12 C8 9 6 5 8 2 C11 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+      <path d="M12 12 C16 9 18 5 16 2 C13 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+    </svg>
+    <div class="mobile-links">
+      <a href="#o-nas" class="mobile-menu-link">O nas</a>
+      <a href="#oferta" class="mobile-menu-link">Oferta</a>
+      <a href="#galeria" class="mobile-menu-link">Galeria</a>
+      <a href="#godziny" class="mobile-menu-link">Godziny</a>
+      <a href="#kontakt" class="mobile-menu-link">Kontakt</a>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <main>
+    <section class="hero">
+      <div class="hero-blob-1"></div>
+      <div class="hero-blob-2"></div>
+      
+      <!-- Petal confetti -->
+      <div class="petal-confetti" style="top: 15%; left: 8%; transform: rotate(15deg);"></div>
+      <div class="petal-confetti" style="top: 25%; right: 18%; transform: rotate(45deg);"></div>
+      <div class="petal-confetti" style="top: 60%; left: 22%; transform: rotate(-20deg);"></div>
+      <div class="petal-confetti" style="top: 45%; right: 8%; transform: rotate(75deg);"></div>
+      <div class="petal-confetti" style="top: 80%; right: 28%; transform: rotate(110deg);"></div>
+      <div class="petal-confetti" style="top: 75%; left: 5%; transform: rotate(-60deg);"></div>
+
+      <!-- Swaying Crocus SVG -->
+      <div class="crocus-deco hero-crocus">
+        <svg width="200" height="250" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#d4687a" stroke-width="0.5" stroke-linecap="round">
+          <path d="M12 30 C12 22 10 18 12 12"/>
+          <path d="M12 22 C8 20 6 16 8 13 C10 15 11 19 12 22Z" fill="#d4687a" opacity="0.4"/>
+          <path d="M12 12 C10 8 10 3 12 1 C14 3 14 8 12 12Z" fill="#d4687a" opacity="0.85"/>
+          <path d="M12 12 C8 9 6 5 8 2 C11 4 12 8 12 12Z" fill="#d4687a" opacity="0.65"/>
+          <path d="M12 12 C16 9 18 5 16 2 C13 4 12 8 12 12Z" fill="#d4687a" opacity="0.65"/>
+        </svg>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-badge-crocus">
+          <svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round">
+            <path d="M12 30 C12 22 10 18 12 12"/>
+            <path d="M12 22 C8 20 6 16 8 13 C10 15 11 19 12 22Z" fill="currentColor" opacity="0.4"/>
+            <path d="M12 12 C10 8 10 3 12 1 C14 3 14 8 12 12Z" fill="currentColor" opacity="0.85"/>
+            <path d="M12 12 C8 9 6 5 8 2 C11 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+            <path d="M12 12 C16 9 18 5 16 2 C13 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+          </svg>
+        </div>
+        <h1 class="hero-h1-l1">Kwiaciarnia</h1>
+        <div class="hero-h1-l2">Krokus</div>
+        <div class="hero-h1-l3">Pułtusk · Sienkiewicza 16</div>
+        
+        <div class="hero-rule"></div>
+        <p class="hero-tagline">Świeże kwiaty, pachnące kompozycje i dekoracje na każdą okazję.</p>
+        <div class="hero-sub">Czynni 7 dni w tygodniu · Pani Iwona</div>
+
+        <div class="btn-group">
+          <a href="tel:501607108" class="btn btn-rose">📞 501 607 108</a>
+          <a href="tel:236924706" class="btn btn-outline">23 692 47 06</a>
+        </div>
+      </div>
+
+      <div class="ribbon">
+        <span class="ribbon-text">🌸 Otwarte 7 dni w tygodniu — Pn–Sb: 08:00–20:00 · Nd: 09:00–17:00 🌸</span>
+      </div>
+    </section>
+
+    <!-- Transition Wave (Warm White on Blush) -->
+    <svg viewBox="0 0 1440 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;display:block;margin-bottom:-1px;background-color:var(--warm-white);">
+      <path d="M0,25 C180,50 360,0 540,25 C720,50 900,0 1080,25 C1260,50 1380,10 1440,25 L1440,50 L0,50 Z" fill="#fce8ed"/>
+    </svg>
+
+    <!-- O NAS SECTION (About) -->
+    <section id="o-nas" class="bg-blush-grain">
+      <div class="container">
+        <div class="about-cols">
+          <div class="about-left reveal">
+            <div class="section-label-container" style="justify-content: flex-start;">
+              <svg width="14" height="18" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M12 30 C12 22 10 18 12 12"/>
+                <path d="M12 22 C8 20 6 16 8 13 C10 15 11 19 12 22Z" fill="currentColor" opacity="0.4"/>
+                <path d="M12 12 C10 8 10 3 12 1 C14 3 14 8 12 12Z" fill="currentColor" opacity="0.85"/>
+                <path d="M12 12 C8 9 6 5 8 2 C11 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+                <path d="M12 12 C16 9 18 5 16 2 C13 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+              </svg>
+              <span class="section-label">O NAS</span>
+            </div>
+            <div class="about-rule"></div>
+            <h2 class="section-title" style="text-align: left; margin-bottom: 20px;">Pani Iwona czyni cuda.</h2>
+            <p class="about-body">Kwiaciarnia Krokus to miejsce, gdzie kwiaty żyją pełnią życia — świeże, pachnące i zawsze piękne. Prowadzimy ją z sercem od lat, dbając o każdego Klienta i każdy bukiet z taką samą troską. Pani Iwona i jej Panie są tu dla Was 7 dni w tygodniu — bo kwiaty nie znają dni wolnych.</p>
+            
+            <div class="quote-box">„Pani Iwona czyni cuda!!!" — Nasi Klienci</div>
+
+            <div class="feature-rows">
+              <div class="feature-row">
+                <div class="feature-title">🌷 Zawsze świeże</div>
+                <div class="feature-desc">Kwiaty, które pachną i trzymają się długo.</div>
+              </div>
+              <div class="feature-row">
+                <div class="feature-title">❤️ 7 dni w tygodniu</div>
+                <div class="feature-desc">Otwarte od rana — nawet w niedzielę.</div>
+              </div>
+              <div class="feature-row">
+                <div class="feature-title">🌸 Pełen profesjonalizm</div>
+                <div class="feature-desc">Nagłe zamówienia? Stanęłyśmy na wysokości zadania.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-right reveal" style="transition-delay: 0.15s;">
+            <div class="editorial-stack">
+              <div class="main-photo-wrapper">
+                <img src="https://i.ibb.co/p6n3yzwz/481177892-2323226254725156-2024112578245720073-n.jpg" alt="Pani Iwona przy pracy" class="main-photo">
+              </div>
+              <div class="second-photo-wrapper">
+                <img src="https://i.ibb.co/k6BhccFx/481215775-667536792363081-5823871572366172728-n.jpg" alt="Ekspozycja w Kwiaciarni Krokus" class="second-photo">
+              </div>
+              <div class="collage-caption">Kwiaciarnia Krokus · Pułtusk</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transition Wave (Blush on Warm-White) -->
+    <svg viewBox="0 0 1440 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;display:block;margin-bottom:-1px;background-color:var(--blush);">
+      <path d="M0,25 C300,0 600,50 900,25 C1100,10 1300,45 1440,25 L1440,50 L0,50 Z" fill="#fefcfb"/>
+    </svg>
+
+    <!-- OFERTA SECTION (Services) -->
+    <section id="oferta" class="bg-warm-dots">
+      <div class="container">
+        <div class="section-label-container">
+          <svg width="14" height="18" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 30 C12 22 10 18 12 12"/>
+            <path d="M12 22 C8 20 6 16 8 13 C10 15 11 19 12 22Z" fill="currentColor" opacity="0.4"/>
+            <path d="M12 12 C10 8 10 3 12 1 C14 3 14 8 12 12Z" fill="currentColor" opacity="0.85"/>
+            <path d="M12 12 C8 9 6 5 8 2 C11 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+            <path d="M12 12 C16 9 18 5 16 2 C13 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+          </svg>
+          <span class="section-label">NASZA OFERTA</span>
+        </div>
+        <h2 class="section-title">Czym się zajmujemy</h2>
+        <p class="section-subtitle">Kwiaty na każdą chwilę — od radości po chwile zadumy.</p>
+
+        <div class="services-grid">
+          <!-- Card 1 -->
+          <div class="service-card reveal">
+            <div class="service-icon-container">
+              <span class="service-emoji">💐</span>
+            </div>
+            <h3 class="service-card-title">Bukiety okolicznościowe</h3>
+            <p class="service-card-desc">Urodziny, imieniny, rocznice — piękne bukiety na każdą okazję.</p>
+          </div>
+          <!-- Card 2 -->
+          <div class="service-card reveal" style="transition-delay: 0.1s;">
+            <div class="service-icon-container">
+              <span class="service-emoji">🌹</span>
+            </div>
+            <h3 class="service-card-title">Kompozycje z kwiatów</h3>
+            <p class="service-card-desc">Żywych i sztucznych — artystyczne aranżacje do domu i biura.</p>
+          </div>
+          <!-- Card 3 -->
+          <div class="service-card reveal" style="transition-delay: 0.2s;">
+            <div class="service-icon-container">
+              <span class="service-emoji">💍</span>
+            </div>
+            <h3 class="service-card-title">Dekoracje kościołów i sal</h3>
+            <p class="service-card-desc">Kompleksowa oprawa florystyczna ślubów i wesel.</p>
+          </div>
+          <!-- Card 4 -->
+          <div class="service-card reveal">
+            <div class="service-icon-container">
+              <span class="service-emoji">🕊️</span>
+            </div>
+            <h3 class="service-card-title">Wiązanki i wieńce pogrzebowe</h3>
+            <p class="service-card-desc">Z troską i szacunkiem — na najtrudniejsze chwile.</p>
+          </div>
+          <!-- Card 5 -->
+          <div class="service-card reveal" style="transition-delay: 0.1s;">
+            <div class="service-icon-container">
+              <span class="service-emoji">🌺</span>
+            </div>
+            <h3 class="service-card-title">Dekoracje okolicznościowe</h3>
+            <p class="service-card-desc">Komunie, urodziny, jubileusze — piękne kompozycje.</p>
+          </div>
+          <!-- Card 6 -->
+          <div class="service-card reveal" style="transition-delay: 0.2s;">
+            <div class="service-icon-container">
+              <span class="service-emoji">✉️</span>
+            </div>
+            <h3 class="service-card-title">Poczta kwiatowa</h3>
+            <p class="service-card-desc">Wyślemy kwiaty pod wskazany adres — zaskoczymy Waszych bliskich.</p>
+          </div>
+        </div>
+
+        <div class="divider-container">
+          <div class="divider-line"></div>
+          <svg class="divider-crocus" width="16" height="20" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 30 C12 22 10 18 12 12"/>
+            <path d="M12 22 C8 20 6 16 8 13 C10 15 11 19 12 22Z" fill="currentColor" opacity="0.4"/>
+            <path d="M12 12 C10 8 10 3 12 1 C14 3 14 8 12 12Z" fill="currentColor" opacity="0.85"/>
+            <path d="M12 12 C8 9 6 5 8 2 C11 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+            <path d="M12 12 C16 9 18 5 16 2 C13 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+          </svg>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transition Wave (Blush on Warm-White - opposite flow) -->
+    <svg viewBox="0 0 1440 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;display:block;margin-bottom:-1px;background-color:var(--warm-white);">
+      <path d="M0,25 C300,0 600,50 900,25 C1100,10 1300,45 1440,25 L1440,50 L0,50 Z" fill="#fce8ed"/>
+    </svg>
+
+    <!-- GALERIA SECTION -->
+    <section id="galeria" class="bg-blush-grain" style="padding-top: 40px;">
+      <div class="container">
+        <div class="section-label-container">
+          <svg width="14" height="18" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 30 C12 22 10 18 12 12"/>
+            <path d="M12 22 C8 20 6 16 8 13 C10 15 11 19 12 22Z" fill="currentColor" opacity="0.4"/>
+            <path d="M12 12 C10 8 10 3 12 1 C14 3 14 8 12 12Z" fill="currentColor" opacity="0.85"/>
+            <path d="M12 12 C8 9 6 5 8 2 C11 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+            <path d="M12 12 C16 9 18 5 16 2 C13 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+          </svg>
+          <span class="section-label">GALERIA</span>
+        </div>
+        <h2 class="section-title">Nasze kompozycje</h2>
+        <p class="section-subtitle">Każdy kwiat ma swoją historię.</p>
+
+        <!-- Photo Grid (12 Photos) -->
+        <div class="photo-grid">
+          <!-- P3 (tall) -->
+          <div class="photo-cell span-2r reveal">
+            <img src="https://i.ibb.co/bg51FmrV/480957245-667536879029739-1786066277382520560-n.jpg" alt="Bukiet ślubny pastelowy" loading="lazy">
+            <div class="photo-overlay"></div>
+          </div>
+          <!-- P4 -->
+          <div class="photo-cell reveal" style="transition-delay: 0.1s;">
+            <img src="https://i.ibb.co/xSQbKMcG/516897500-765773902539369-6862587897923672094-n.jpg" alt="Żywe kompozycje kwiatowe" loading="lazy">
+            <div class="photo-overlay"></div>
+          </div>
+          <!-- P5 -->
+          <div class="photo-cell reveal" style="transition-delay: 0.2s;">
+            <img src="https://i.ibb.co/ks2zRJc6/516869603-765773972539362-8826852887107804492-n.jpg" alt="Bukiet okolicznościowy" loading="lazy">
+            <div class="photo-overlay"></div>
+          </div>
+          <!-- P6 (tall) -->
+          <div class="photo-cell span-2r reveal" style="transition-delay: 0.3s;">
+            <img src="https://i.ibb.co/nStVZP5/517042499-765774052539354-8981020732668172632-n.jpg" alt="Bukiet róż i zieleni" loading="lazy">
+            <div class="photo-overlay"></div>
+          </div>
+          <!-- P7 -->
+          <div class="photo-cell reveal">
+            <img src="https://i.ibb.co/6cRntKh5/515897887-765774072539352-7635910482278125558-n.jpg" alt="Subtelny stroik weselny" loading="lazy">
+            <div class="photo-overlay"></div>
+          </div>
+          <!-- P8 -->
+          <div class="photo-cell reveal" style="transition-delay: 0.1s;">
+            <img src="https://i.ibb.co/prvC5knB/517042077-765774099206016-747020400212125119-n.jpg" alt="Kosz kwiatów od Iwony" loading="lazy">
+            <div class="photo-overlay"></div>
+          </div>
+          <!-- P9 (wide) -->
+          <div class="photo-cell span-2c reveal" style="transition-delay: 0.2s;">
+            <img src="https://i.ibb.co/NnNGS3Wd/515827535-765774499205976-7389292918998229859-n.jpg" alt="Klimatyczna wystawa sklepowa" loading="lazy">
+            <div class="photo-overlay"></div>
+          </div>
+          <!-- P10 -->
+          <div class="photo-cell reveal">
+            <img src="https://i.ibb.co/My2c3pZP/514252062-765775872539172-3187926395814168240-n.jpg" alt="Kwiaciarnia Krokus detale" loading="lazy">
+            <div class="photo-overlay"></div>
+          </div>
+          <!-- P11 -->
+          <div class="photo-cell reveal" style="transition-delay: 0.1s;">
+            <img src="https://i.ibb.co/Y7B9KBmv/516597040-765775915872501-6040931402060332764-n.jpg" alt="Kwiaty doniczkowe i bukiety" loading="lazy">
+            <div class="photo-overlay"></div>
+          </div>
+          <!-- P12 (bottom span) -->
+          <div class="photo-cell span-all reveal" style="transition-delay: 0.2s;">
+            <img src="https://i.ibb.co/b5VSwy1W/514258131-765775949205831-4469165505645514520-n.jpg" alt="Różnorodne kompozycje kwiatowe" loading="lazy">
+            <div class="photo-overlay"></div>
+          </div>
+        </div>
+
+        <div class="btn-container-center">
+          <a href="https://www.facebook.com/profile.php?id=100073202973356" target="_blank" rel="noopener" class="btn btn-rose">❋ Więcej zdjęć na Facebooku</a>
+        </div>
+
+        <div class="divider-container" style="margin-bottom: 0;">
+          <div class="divider-line"></div>
+          <svg class="divider-crocus" width="16" height="20" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 30 C12 22 10 18 12 12"/>
+            <path d="M12 22 C8 20 6 16 8 13 C10 15 11 19 12 22Z" fill="currentColor" opacity="0.4"/>
+            <path d="M12 12 C10 8 10 3 12 1 C14 3 14 8 12 12Z" fill="currentColor" opacity="0.85"/>
+            <path d="M12 12 C8 9 6 5 8 2 C11 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+            <path d="M12 12 C16 9 18 5 16 2 C13 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+          </svg>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transition Wave (Warm-White on Blush) -->
+    <svg viewBox="0 0 1440 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;display:block;margin-bottom:-1px;background-color:var(--blush);">
+      <path d="M0,25 C180,50 360,0 540,25 C720,50 900,0 1080,25 C1260,50 1380,10 1440,25 L1440,50 L0,50 Z" fill="#fefcfb"/>
+    </svg>
+
+    <!-- GODZINY OTWARCIA SECTION (Hours) -->
+    <section id="godziny" class="bg-warm-dots" style="padding-top: 40px;">
+      <div class="container">
+        <div class="section-label-container">
+          <svg width="14" height="18" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 30 C12 22 10 18 12 12"/>
+            <path d="M12 22 C8 20 6 16 8 13 C10 15 11 19 12 22Z" fill="currentColor" opacity="0.4"/>
+            <path d="M12 12 C10 8 10 3 12 1 C14 3 14 8 12 12Z" fill="currentColor" opacity="0.85"/>
+            <path d="M12 12 C8 9 6 5 8 2 C11 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+            <path d="M12 12 C16 9 18 5 16 2 C13 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+          </svg>
+          <span class="section-label">GODZINY OTWARCIA</span>
+        </div>
+        <h2 class="section-title">Jesteśmy tu dla Was</h2>
+        <p class="section-subtitle">7 dni w tygodniu — bo kwiaty nie znają wolnych dni.</p>
+
+        <div class="hours-cols">
+          <div class="hours-left reveal">
+            <div class="hours-row">
+              <span class="day">Poniedziałek</span>
+              <span class="connector"></span>
+              <span class="hours">08:00 – 20:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="day">Wtorek</span>
+              <span class="connector"></span>
+              <span class="hours">08:00 – 20:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="day">Środa</span>
+              <span class="connector"></span>
+              <span class="hours">08:00 – 20:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="day">Czwartek</span>
+              <span class="connector"></span>
+              <span class="hours">08:00 – 20:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="day">Piątek</span>
+              <span class="connector"></span>
+              <span class="hours">08:00 – 20:00</span>
+            </div>
+            <div class="hours-row weekend-row">
+              <span class="day">Sobota</span>
+              <span class="connector"></span>
+              <span class="hours">08:00 – 20:00</span>
+            </div>
+            <div class="hours-row weekend-row">
+              <span class="day">Niedziela <span class="badge-open">Otwarte!</span></span>
+              <span class="connector"></span>
+              <span class="hours">09:00 – 17:00</span>
+            </div>
+            <div class="hours-note">Zapraszamy codziennie — Pani Iwona i Jej Panie czekają na Was.</div>
+          </div>
+
+          <div class="hours-right reveal" style="transition-delay: 0.15s;">
+            <div class="hours-glow-wrapper">
+              <svg class="large-crocus" width="80" height="100" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="0.7">
+                <path d="M12 30 C12 22 10 18 12 12"/>
+                <path d="M12 22 C8 20 6 16 8 13 C10 15 11 19 12 22Z" fill="currentColor" opacity="0.4"/>
+                <path d="M12 12 C10 8 10 3 12 1 C14 3 14 8 12 12Z" fill="currentColor" opacity="0.85"/>
+                <path d="M12 12 C8 9 6 5 8 2 C11 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+                <path d="M12 12 C16 9 18 5 16 2 C13 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+              </svg>
+              <div class="small-divider"></div>
+              <div class="hours-badge-title">Czynne 7 dni</div>
+              <div class="hours-badge-sub">w tygodniu</div>
+              <a href="tel:501607108" class="btn btn-rose btn-small" style="margin-top: 25px;">Zadzwoń do nas</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider-container" style="margin-bottom: 0;">
+          <div class="divider-line"></div>
+          <svg class="divider-crocus" width="16" height="20" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 30 C12 22 10 18 12 12"/>
+            <path d="M12 22 C8 20 6 16 8 13 C10 15 11 19 12 22Z" fill="currentColor" opacity="0.4"/>
+            <path d="M12 12 C10 8 10 3 12 1 C14 3 14 8 12 12Z" fill="currentColor" opacity="0.85"/>
+            <path d="M12 12 C8 9 6 5 8 2 C11 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+            <path d="M12 12 C16 9 18 5 16 2 C13 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+          </svg>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transition Wave (White on Deep Rose) -->
+    <svg viewBox="0 0 1440 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;display:block;margin-bottom:-1px;background-color:#b04f60;">
+      <path d="M0,30 C240,55 480,5 720,30 C960,55 1200,5 1440,30 L1440,50 L0,50 Z" fill="#fefcfb"/>
+    </svg>
+
+    <!-- OPINIE SECTION (Reviews) -->
+    <section id="opinie" class="reviews-section">
+      <div class="reviews-glow"></div>
+      
+      <!-- Scattered White Confetti -->
+      <div class="petal-confetti white-petal" style="top: 15%; left: 8%; transform: rotate(25deg);"></div>
+      <div class="petal-confetti white-petal" style="top: 35%; right: 12%; transform: rotate(-45deg);"></div>
+      <div class="petal-confetti white-petal" style="top: 75%; left: 22%; transform: rotate(15deg);"></div>
+      <div class="petal-confetti white-petal" style="top: 55%; right: 28%; transform: rotate(80deg);"></div>
+
+      <div class="container">
+        <div class="section-label-container">
+          <svg width="14" height="18" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 30 C12 22 10 18 12 12"/>
+            <path d="M12 22 C8 20 6 16 8 13 C10 15 11 19 12 22Z" fill="currentColor" opacity="0.4"/>
+            <path d="M12 12 C10 8 10 3 12 1 C14 3 14 8 12 12Z" fill="currentColor" opacity="0.85"/>
+            <path d="M12 12 C8 9 6 5 8 2 C11 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+            <path d="M12 12 C16 9 18 5 16 2 C13 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+          </svg>
+          <span class="section-label">OPINIE KLIENTÓW</span>
+        </div>
+        <h2 class="section-title">Co mówią o nas Klienci</h2>
+        <p class="section-subtitle" style="color: var(--petal);">Najważniejsza jest dla nas Wasza radość i zaufanie.</p>
+
+        <div class="reviews-grid">
+          <!-- Card 1 -->
+          <div class="review-card reveal">
+            <div class="quote-mark">“</div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">Pani Iwona czyni cuda!!! W kwiaciarni zawsze świeże i pachnące kwiaty. Polecam.</p>
+            <div class="review-source">— Opinia z Facebooka</div>
+          </div>
+          <!-- Card 2 -->
+          <div class="review-card reveal" style="transition-delay: 0.1s;">
+            <div class="quote-mark">“</div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">Polecam z całego serca 🥰 pełen profesjonalizm ❤️ Właścicielka cudowna 😊</p>
+            <div class="review-source">— Opinia z Google</div>
+          </div>
+          <!-- Card 3 -->
+          <div class="review-card reveal" style="transition-delay: 0.2s;">
+            <div class="quote-mark">“</div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">Panie z kwiaciarni stanęły na wysokości zadania. Zorganizowały w trybie pilnym piękną i świeżą wiązankę. Wszystko na 5! Polecam. Pełen profesjonalizm 👍</p>
+            <div class="review-source">— Opinia z Google</div>
+          </div>
+        </div>
+
+        <div class="btn-container-center" style="margin-top: 20px;">
+          <a href="https://www.facebook.com/profile.php?id=100073202973356&sk=reviews" target="_blank" rel="noopener" class="btn-outline-white">❋ Więcej opinii na Facebooku</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transition Wave (Warm-white on deep rose - bottom curve) -->
+    <svg viewBox="0 0 1440 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;display:block;margin-bottom:-1px;background-color:#b04f60;">
+      <path d="M0,25 C180,50 360,0 540,25 C720,50 900,0 1080,25 C1260,50 1380,10 1440,25 L1440,50 L0,50 Z" fill="#fefcfb"/>
+    </svg>
+
+    <!-- KONTAKT SECTION (Contact) -->
+    <section id="kontakt" class="bg-warm-dots">
+      <div class="container">
+        <div class="section-label-container">
+          <svg width="14" height="18" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 30 C12 22 10 18 12 12"/>
+            <path d="M12 22 C8 20 6 16 8 13 C10 15 11 19 12 22Z" fill="currentColor" opacity="0.4"/>
+            <path d="M12 12 C10 8 10 3 12 1 C14 3 14 8 12 12Z" fill="currentColor" opacity="0.85"/>
+            <path d="M12 12 C8 9 6 5 8 2 C11 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+            <path d="M12 12 C16 9 18 5 16 2 C13 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+          </svg>
+          <span class="section-label">KONTAKT</span>
+        </div>
+        <h2 class="section-title">Odwiedź nas lub zadzwoń</h2>
+        <p class="section-subtitle">Jesteśmy do dyspozycji 7 dni w tygodniu.</p>
+
+        <div class="contact-cols">
+          <div class="contact-info">
+            <!-- Block 1 -->
+            <div class="contact-block reveal">
+              <div class="contact-label">TELEFON</div>
+              <div class="contact-value font-serif italic" style="font-size: 1.8rem; margin-bottom: 5px; line-height: 1.2;">
+                <a href="tel:501607108" class="phone-link">501 607 108</a>
+              </div>
+              <div class="contact-value font-serif italic" style="font-size: 1.4rem; line-height: 1.2;">
+                <a href="tel:236924706" class="phone-link">23 692 47 06</a>
+              </div>
+            </div>
+            
+            <!-- Block 2 -->
+            <div class="contact-block reveal" style="transition-delay: 0.1s;">
+              <div class="contact-label">ADRES</div>
+              <div class="contact-value" style="font-weight: 400; font-size: 1.1rem; color: var(--charcoal);">
+                Sienkiewicza 16
+              </div>
+              <div class="contact-value" style="font-weight: 300; font-size: 0.95rem; color: var(--muted); margin-top: 3px;">
+                06-100 Pułtusk
+              </div>
+            </div>
+            
+            <!-- Block 3 -->
+            <div class="contact-block reveal" style="transition-delay: 0.2s;">
+              <div class="contact-label">GODZINY</div>
+              <div class="contact-value" style="font-weight: 400; font-size: 0.95rem; color: var(--charcoal);">
+                Pn–Sb: 08:00–20:00
+              </div>
+              <div class="contact-value" style="font-weight: 400; font-size: 0.95rem; color: var(--rose); margin-top: 3px;">
+                Niedziela: 09:00–17:00
+              </div>
+            </div>
+
+            <!-- Stacked Buttons -->
+            <div class="contact-buttons reveal" style="transition-delay: 0.25s;">
+              <a href="tel:501607108" class="btn btn-rose">📞 Zadzwoń: 501 607 108</a>
+              <a href="https://www.facebook.com/profile.php?id=100073202973356" target="_blank" rel="noopener" class="btn-facebook">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block; vertical-align:middle; margin-right:8px; margin-top:-2px;">
+                  <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
+                </svg>
+                Facebook — Kwiaciarnia Krokus
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-right reveal" style="transition-delay: 0.15s; width: 100%;">
+            <div class="map-wrapper">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2410.2312674251214!2d21.0827257!3d52.7275815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471e9fa49e9e8f4b%3A0xe6bf44b7f7e9f3b5!2sSienkiewicza%2016%2C%2006-100%20Pu%C5%82tusk!5e0!3m2!1spl!2spl!4v1700000000000" height="320" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-crocus">
+        <svg width="32" height="40" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="0.8">
+          <path d="M12 30 C12 22 10 18 12 12"/>
+          <path d="M12 22 C8 20 6 16 8 13 C10 15 11 19 12 22Z" fill="currentColor" opacity="0.4"/>
+          <path d="M12 12 C10 8 10 3 12 1 C14 3 14 8 12 12Z" fill="currentColor" opacity="0.85"/>
+          <path d="M12 12 C8 9 6 5 8 2 C11 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+          <path d="M12 12 C16 9 18 5 16 2 C13 4 12 8 12 12Z" fill="currentColor" opacity="0.65"/>
+        </svg>
+      </div>
+      <div class="footer-title">Krokus</div>
+      <div class="footer-subtitle">Kwiaciarnia · Pułtusk</div>
+      <div class="footer-rule"></div>
+      <div class="footer-address">
+        Sienkiewicza 16 · 06-100 Pułtusk<br>
+        <span class="footer-phones">501 607 108 · 23 692 47 06</span>
+      </div>
+      <a href="https://www.facebook.com/profile.php?id=100073202973356" target="_blank" rel="noopener" class="footer-facebook">Facebook — Kwiaciarnia Krokus</a>
+      <div class="footer-rule" style="width: 40px; opacity: 0.3;"></div>
+      <div class="footer-copy">© 2026 Kwiaciarnia Krokus — Pułtusk | Iwona | Wszelkie prawa zastrzeżone</div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" src="" alt="Powiększone zdjęcie">
+    <div class="lightbox-caption" id="lightbox-caption">Nasza kompozycja</div>
+  </div>
+
+  <script>
+    // Scroll state for Navbar Shadow
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 20) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile Hamburger Toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-menu-link');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+      hamburger.classList.toggle('active');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+        hamburger.classList.remove('active');
+      });
+    });
+
+    // Reveal elements on Scroll (Intersection Observer)
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    reveals.forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // Lightbox for Photo Gallery
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.querySelector('.lightbox-close');
+    const photoCells = document.querySelectorAll('.photo-cell');
+
+    photoCells.forEach(cell => {
+      cell.addEventListener('click', () => {
+        const img = cell.querySelector('img');
+        const src = img.getAttribute('src');
+        const alt = img.getAttribute('alt') || 'Nasza kompozycja';
+        lightboxImg.setAttribute('src', src);
+        lightboxCaption.textContent = alt + ' — Kwiaciarnia Krokus';
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target === lightboxClose) {
+        closeLightbox();
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
